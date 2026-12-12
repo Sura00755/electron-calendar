@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-electron/
+release/
+*.exe
+*.msi
+
+# Debug / temp
+.diag/
+.localmirror/
+.cdp-probe.mjs
+*.log
+
+# Local database (stored in %APPDATA%, listed here for completeness)
+*.db
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

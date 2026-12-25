@@ -5,6 +5,7 @@
   "main": "dist-electron/main.js",
   "type": "module",
   "scripts": {
+    "setup": "node setup-win.mjs",
     "dev": "node node_modules/vite/dist/node/cli.js",
     "build": "node node_modules/vite/dist/node/cli.js build && node node_modules/electron-builder/out/cli/cli.js",
     "build:renderer": "node node_modules/vite/dist/node/cli.js build",
@@ -20,10 +21,11 @@
     "antd": "^5.21.0",
     "zustand": "^5.0.0",
     "dayjs": "^1.11.13",
+    "better-sqlite3": "11.10.0",
     "uuid": "^11.0.0"
   },
   "devDependencies": {
-    "electron": "^33.2.0",
+    "electron": "33.4.11",
     "vite": "^5.4.0",
     "vite-plugin-electron": "^0.28.0",
     "vite-plugin-electron-renderer": "^0.14.0",
@@ -33,7 +35,6 @@
     "autoprefixer": "^10.4.0",
     "postcss": "^8.4.0",
     "electron-builder": "^25.1.8",
-    "better-sqlite3": "^11.5.0",
     "@types/better-sqlite3": "^7.6.11",
     "@types/uuid": "^10.0.0",
     "@types/react": "^18.3.0",

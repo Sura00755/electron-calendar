@@ -1,4 +1,5 @@
 @echo off
+setlocal
 chcp 65001 >nul
 title Electron Calendar - Build Windows Installer v2
 echo ============================================
@@ -6,34 +7,15 @@ echo   Electron Calendar - Build Windows Installer v2
 echo ============================================
 echo.
 
-REM Self-elevate to Administrator.
-REM Required because electron-builder unpacks winCodeSign which contains
-REM macOS symlinks; creating them needs the SeCreateSymbolicLink privilege.
-net session >nul 2>&1
-if %errorlevel% neq 0 (
-    echo Requesting administrator privileges, please click YES on the UAC prompt...
-    powershell -NoProfile -Command "Start-Process -FilePath '%~f0' -Verb RunAs"
-    exit /b
-)
-
 cd /d "%~dp0"
-echo Running as Administrator: OK
-echo.
 
 REM Fix: prevent Electron from running as plain Node in some IDE/terminal environments
 set ELECTRON_RUN_AS_NODE=
 
-REM Locate node.exe: prefer WorkBuddy bundled node (not on system PATH), then PATH, then common installs
-set "NODE_EXE="
-if exist "%USERPROFILE%\.workbuddy\binaries\node\versions\22.23.4-6\node.exe" set "NODE_EXE=%USERPROFILE%\.workbuddy\binaries\node\versions\22.23.4-6\node.exe"
-if not defined NODE_EXE for /f "delims=" %%i in ('where node 2^>nul') do (
-    if not defined NODE_EXE set "NODE_EXE=%%i"
-)
-if not defined NODE_EXE if exist "%LOCALAPPDATA%\Programs\nodejs\node.exe" set "NODE_EXE=%LOCALAPPDATA%\Programs\nodejs\node.exe"
-if not defined NODE_EXE if exist "%ProgramFiles%\nodejs\node.exe" set "NODE_EXE=%ProgramFiles%\nodejs\node.exe"
-
-if not defined NODE_EXE (
-    echo [ERROR] node.exe not found. Please install Node.js or add it to PATH.
+set "NODE_EXE=%ProgramFiles%\nodejs\node.exe"
+set "PATH=%ProgramFiles%\nodejs;%PATH%"
+if not exist "%NODE_EXE%" (
+    echo [ERROR] Install Node.js for Windows in "%ProgramFiles%\nodejs".
     pause
     exit /b 1
 )

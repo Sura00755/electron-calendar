@@ -8,6 +8,7 @@ import DayView from '../Calendar/DayView'
 import EventModal from '../EventModal/EventModal'
 import { useEventStore } from '../../store/eventStore'
 import { Empty } from 'antd'
+import type { CalendarEvent } from '../../types'
 
 const AppLayout: React.FC = () => {
   const { viewType } = useCalendarStore()
@@ -46,7 +47,7 @@ const AppLayout: React.FC = () => {
 }
 
 // 搜索结果视图
-const SearchResults: React.FC<{ results: ReturnType<typeof useEventStore>['events'] }> = ({ results }) => {
+const SearchResults: React.FC<{ results: CalendarEvent[] }> = ({ results }) => {
   const { openEditModal } = useEventStore()
 
   if (results.length === 0) {

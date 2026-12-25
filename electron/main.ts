@@ -24,6 +24,9 @@ let notificationService: NotificationService | null
 
 function createWindow() {
   win = new BrowserWindow({
+    icon: app.isPackaged
+      ? path.join(process.resourcesPath, 'icon.ico')
+      : path.join(__dirname, '..', 'build', 'icon.ico'),
     width: 1200,
     height: 800,
     minWidth: 900,

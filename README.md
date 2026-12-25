@@ -31,28 +31,28 @@
 ### 前置要求
 
 - Windows 10/11 x64
-- Node.js 18+（或使用 WorkBuddy 自带的 Node）
-- npm 依赖已安装：`npm install`
+- Windows x64 独立安装的 Node.js（默认目录 `C:\Program Files\nodejs`）
+
+首次安装或重新拉取项目后，在项目目录打开 PowerShell，运行以下命令。初始化脚本会为 Electron 安装匹配的 SQLite 模块并验证加载。
+
+```powershell
+npm.cmd ci --ignore-scripts --include=dev
+npm.cmd run setup
+```
 
 ### 启动应用
 
-直接**双击 `run-dev.bat`**，脚本会自动完成构建并拉起应用窗口。
+双击 `run-dev.bat` 即可构建并启动日历。也可以在项目目录运行以下命令。
 
-也可以用命令行：
-
-```bash
-npm run build
-npx electron .
+```powershell
+.\run-dev.bat
 ```
-
-> 首次使用请先安装依赖：`npm install`。国内网络建议为 electron 配置镜像：
-> `npm config set electron_mirror https://npmmirror.com/mirrors/electron/`
 
 ### 打包 Windows 安装包
 
 双击 `build-win.bat`，生成的安装包位于 `release/` 目录。
 
-> **注意**：打包会触发 UAC 弹窗，请点「是」以管理员身份运行。原因是 electron-builder 解压签名工具包时需要创建符号链接，普通用户无此权限。若不想每次弹窗，可开启 Windows「开发者模式」。
+打包可使用普通用户权限。首次打包需要联网下载 Windows 打包工具，脚本会校验 winCodeSign 压缩包并跳过 macOS 专用文件。
 
 ## 项目结构
 
@@ -73,7 +73,7 @@ electron-calendar/
 ├── docs/                       # 需求、架构、交付与测试文档
 ├── build/                      # 打包图标等资源
 ├── vite.config.ts              # Vite + Electron 构建配置
-├── electron-builder.config.js  # 打包配置
+├── electron-builder.cjs  # 打包配置
 ├── run-dev.bat                 # 开发启动脚本
 └── build-win.bat               # Windows 打包脚本
 ```
@@ -113,7 +113,7 @@ interface CalendarEvent {
 
 ## 常见问题
 
-- **双击 bat 报 "node is not recognized"**：脚本已内置 Node 路径自动探测，正常情况下不会出现；若仍失败，请安装 Node.js 并加入 PATH。
+- **双击 bat 报 "node is not recognized"**：请确认独立安装的 Node.js 位于 `C:\Program Files\nodejs`；若仍失败，请安装 Node.js 并加入 PATH。
 - **双击 bat 中文乱码**：脚本已统一为纯 ASCII + UTF-8 代码页，不会再出现。
 - **创建事件没反应**：请确认 preload 已正确编译为 `dist-electron/preload.cjs`（CJS 格式），ESM 格式会导致 `window.electronAPI` 未注入。
 
